@@ -46,9 +46,9 @@ Measured on Linux x86_64 (`NumPy 2.4.6`, `SciPy 1.16.3`) via `python3 benchmarks
 ## Installation & Quick Start
 
 ```bash
-pip install git+https://github.com/jacobalansussman/complex-orthant-ode.git
+pip install complex-orthant-ode
 # Optional mpmath & scipy extras:
-pip install "complex-orthant-ode[mp,scipy] @ git+https://github.com/jacobalansussman/complex-orthant-ode.git"
+pip install "complex-orthant-ode[mp,scipy]"
 ```
 
 ```python
