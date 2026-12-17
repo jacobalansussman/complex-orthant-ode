@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "complex-orthant-ode"
+version = "0.1.0"
+description = "Deterministic Plackett/Schlafli Pfaffian ODE solver for real (high-precision) and complex/oscillatory Gaussian orthant integrals"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Jacob Sussman" }]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.24"]
+
+[project.optional-dependencies]
+scipy = ["scipy>=1.11"]
+mp = ["mpmath>=1.3"]
+dev = ["pytest>=7.0", "scipy>=1.11", "mpmath>=1.3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
