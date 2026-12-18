@@ -4,13 +4,27 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "complex-orthant-ode"
-version = "0.1.0"
-description = "Deterministic Plackett/Schlafli Pfaffian ODE solver for real (high-precision) and complex/oscillatory Gaussian orthant integrals"
+version = "0.2.0"
+description = "Holonomic-gradient (Plackett) Pfaffian ODE solver for real and complex/oscillatory Gaussian orthant integrals in moderate dimension"
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Jacob Sussman" }]
 requires-python = ">=3.9"
 dependencies = ["numpy>=1.24"]
+keywords = ["orthant probability", "multivariate normal", "holonomic gradient method", "Plackett", "Fresnel integral", "oscillatory integral"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Operating System :: OS Independent",
+]
 
 [project.optional-dependencies]
 scipy = ["scipy>=1.11"]

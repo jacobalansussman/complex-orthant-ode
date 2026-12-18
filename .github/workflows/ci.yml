@@ -8,10 +8,35 @@ on:
 jobs:
   pytest:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: pytest -v
+
+  numpy-only:
+    # The core solvers must import and run with NumPy alone (RK4 fallback).
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev]"
-      - run: pytest -v
+      - run: pip install -e .
+      - run: |
+          python - <<'EOF'
+          import numpy as np
+          from complex_orthant_ode import orthant_prob_real, orthant_integral_complex
+          S = 0.5 * np.eye(4) + 0.5 * np.ones((4, 4))
+          p = orthant_prob_real(S)                      # falls back to RK4 without SciPy
+          assert abs(p - 0.2) < 1e-6, p                 # rho = 1/2  =>  P = 1/(d+1)
+          phi, _ = orthant_integral_complex(1e-10 * np.eye(3) - 1j * (np.eye(3) + 0.3), n_steps=60)
+          assert np.isfinite(phi)
+          print("numpy-only OK", p, phi)
+          EOF
